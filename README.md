@@ -222,6 +222,7 @@ Coverage: pricing (discounts, tax, rounding, modifiers), order workflow state ma
 | [06 Testing & validation](docs/06-testing-and-validation.md) | Automated suite + dated manual verification evidence |
 | [07 Setup & run](docs/07-setup-and-run.md) | Configuration, PostgreSQL, publishing, troubleshooting |
 | [08 Roadmap](docs/08-roadmap.md) | Shipped in 1.0 and what comes next |
+| [09 Delivery report](docs/09-project-report.md) | Release evidence, coverage against the reference, known gaps |
 
 ## Roadmap
 
