@@ -1,0 +1,73 @@
+<UserControl x:Class="DineFlow.Desktop.Views.CopilotView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="280" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,16,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <TextBlock Text="Restaurant copilot" Style="{StaticResource H2}" VerticalAlignment="Center" />
+                    <Button Content="Refresh briefing" Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
+                            Command="{Binding BriefingCommand}" />
+                </Grid>
+
+                <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}"
+                             KeyDown="OnQuestionKeyDown" />
+                    <Button Grid.Column="1" Content="Ask" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"
+                            Width="90" Command="{Binding AskCommand}" />
+                </Grid>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Messages}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding Background}" CornerRadius="10" Padding="14,12" Margin="0,0,0,10"
+                                        HorizontalAlignment="{Binding BubbleAlignment}" MaxWidth="620">
+                                    <StackPanel>
+                                        <Grid>
+                                            <TextBlock Text="{Binding Role}" FontSize="11.5" FontWeight="SemiBold"
+                                                       Foreground="{Binding TitleColour}" />
+                                            <TextBlock Text="{Binding Meta}" FontSize="10.5" HorizontalAlignment="Right"
+                                                       Style="{StaticResource Muted}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                                   FontSize="12.5" Foreground="{StaticResource TextBrush}" LineHeight="19" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Ask about" Style="{StaticResource H2}" Margin="0,0,0,10" />
+                <ItemsControl ItemsSource="{Binding Suggestions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" Style="{StaticResource GhostButton}" Margin="0,0,0,8"
+                                    HorizontalContentAlignment="Left" Padding="10,8" FontSize="11.5"
+                                    Command="{Binding DataContext.PromptCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"
+                           Text="Answers are grounded in live tickets, stock and menu data. Suggestions are drafts — nothing is posted without your approval." />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

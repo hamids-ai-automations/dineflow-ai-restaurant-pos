@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>DineFlow.Api</RootNamespace>
+    <AssemblyName>DineFlow.Api</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DineFlow.Domain\DineFlow.Domain.csproj" />
+    <ProjectReference Include="..\DineFlow.Application\DineFlow.Application.csproj" />
+    <ProjectReference Include="..\DineFlow.AI\DineFlow.AI.csproj" />
+    <ProjectReference Include="..\DineFlow.Infrastructure\DineFlow.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.10" />
+  </ItemGroup>
+</Project>

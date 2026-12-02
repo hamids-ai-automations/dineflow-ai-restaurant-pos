@@ -1,0 +1,61 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  build-and-test:
+    # The desktop and kitchen display hosts target net8.0-windows, so the job
+    # has to run on Windows rather than ubuntu-latest.
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore DineFlow.sln
+
+      - name: Build
+        run: dotnet build DineFlow.sln -c Release --no-restore --nologo
+
+      - name: Test
+        run: dotnet test DineFlow.sln -c Release --no-build --nologo --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
+          if-no-files-found: ignore
+
+      - name: Publish API
+        run: dotnet publish src/DineFlow.Api -c Release --no-build -o artifacts/api
+
+      - name: Publish desktop
+        run: dotnet publish src/DineFlow.Desktop -c Release --no-build -o artifacts/desktop
+
+      - name: Publish kitchen display
+        run: dotnet publish src/DineFlow.KitchenDisplay -c Release --no-build -o artifacts/kds
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dineflow-1.0.0-win
+          path: artifacts/
+          retention-days: 14

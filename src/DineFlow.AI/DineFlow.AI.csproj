@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>DineFlow.AI</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DineFlow.Domain\DineFlow.Domain.csproj" />
+    <ProjectReference Include="..\DineFlow.Application\DineFlow.Application.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,169 @@
+<Window x:Class="DineFlow.KitchenDisplay.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DineFlow Kitchen Display"
+        Height="820" Width="1360"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Background}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Kitchen Display" Style="{StaticResource H1}" />
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Text="{Binding BranchText}" Style="{StaticResource MutedText}" />
+                    <TextBlock Text=" · " Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding StationOperatorText}" Style="{StaticResource MutedText}" />
+                    <TextBlock Text=" · " Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding LastRefreshText}" Style="{StaticResource MutedText}" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Station" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="StationBox" Width="180" Style="{StaticResource ComboBoxStyle}"
+                          ItemsSource="{Binding Stations}" SelectedItem="{Binding SelectedStation, Mode=TwoWay}" />
+                <Button Content="Refresh" Style="{StaticResource GhostButton}" Margin="10,0,0,0"
+                        Command="{Binding RefreshCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Counters -->
+        <UniformGrid Grid.Row="1" Rows="1" Columns="4" Margin="0,16,0,0">
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16,12" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="QUEUED" Style="{StaticResource MutedText}" FontSize="11" />
+                    <TextBlock Text="{Binding QueuedCount}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Accent}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16,12" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="COOKING" Style="{StaticResource MutedText}" FontSize="11" />
+                    <TextBlock Text="{Binding PreparingCount}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Warning}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16,12" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="READY" Style="{StaticResource MutedText}" FontSize="11" />
+                    <TextBlock Text="{Binding ReadyCount}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Success}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="16,12">
+                <StackPanel>
+                    <TextBlock Text="BOARD STATUS" Style="{StaticResource MutedText}" FontSize="11" />
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="13" Foreground="{StaticResource Text}"
+                               TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Board -->
+        <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="12" Margin="0,16,0,0" Padding="12">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Sections}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource Card}" CornerRadius="10" Width="330"
+                                    Margin="0,0,12,0" Padding="12">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource H2}" />
+                                        <TextBlock Text="{Binding CountText}" Style="{StaticResource MutedText}"
+                                                   VerticalAlignment="Center" Margin="10,0,0,0" />
+                                    </StackPanel>
+
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="560">
+                                        <ItemsControl ItemsSource="{Binding Lines}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#0E1828" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                                                        <StackPanel>
+                                                            <Grid>
+                                                                <TextBlock Text="{Binding TicketText}" Style="{StaticResource MutedText}"
+                                                                           FontSize="12" />
+                                                                <Border HorizontalAlignment="Right" CornerRadius="6"
+                                                                        Background="{Binding AgeBrush}" Padding="6,2">
+                                                                    <TextBlock Text="{Binding AgeLabel}" FontSize="10"
+                                                                               FontWeight="SemiBold" Foreground="#04121F" />
+                                                                </Border>
+                                                            </Grid>
+
+                                                            <TextBlock Text="{Binding TitleText}" FontSize="16" FontWeight="SemiBold"
+                                                                       Foreground="{StaticResource Text}" TextWrapping="Wrap"
+                                                                       Margin="0,6,0,0" />
+
+                                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                                <TextBlock Text="{Binding QuantityText}" Foreground="{StaticResource Accent}"
+                                                                           FontWeight="SemiBold" FontSize="13" />
+                                                                <TextBlock Text="  ·  " Style="{StaticResource MutedText}" />
+                                                                <TextBlock Text="{Binding ElapsedText}" Style="{StaticResource MutedText}" />
+                                                                <TextBlock Text="  ·  " Style="{StaticResource MutedText}" />
+                                                                <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="13" />
+                                                            </StackPanel>
+
+                                                            <TextBlock Text="{Binding Notes}" Foreground="{StaticResource Warning}"
+                                                                       FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Notes}" Value="{x:Null}">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding Notes}" Value="">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+
+                                                            <UniformGrid Rows="1" Columns="3" Margin="0,10,0,0">
+                                                                <Button Content="Start" Style="{StaticResource WarnButton}"
+                                                                        Margin="0,0,6,0" Command="{Binding StartCommand}"
+                                                                        IsEnabled="{Binding CanStart}" />
+                                                                <Button Content="Ready" Style="{StaticResource SuccessButton}"
+                                                                        Margin="0,0,6,0" Command="{Binding ReadyCommand}"
+                                                                        IsEnabled="{Binding CanReady}" />
+                                                                <Button Content="Bump" Style="{StaticResource GhostButton}"
+                                                                        Command="{Binding BumpCommand}" />
+                                                            </UniformGrid>
+
+                                                            <Button Content="Recall to queue" Style="{StaticResource GhostButton}"
+                                                                    Margin="0,6,0,0" Command="{Binding RecallCommand}"
+                                                                    IsEnabled="{Binding CanRecall}" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <TextBlock Grid.Row="3" Style="{StaticResource MutedText}" Margin="0,12,0,0"
+                   Text="Start → Ready → Bump. Late lines turn red after 15 minutes; recall pulls a line back if the pass rejects it." />
+    </Grid>
+</Window>
